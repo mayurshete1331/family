@@ -109,6 +109,7 @@ export async function signUpAction(
     fullName: formData.get('fullName'),
     familyName: formData.get('familyName'),
     identifier: formData.get('identifier'),
+    phone: formData.get('phone') || '',
     password: formData.get('password'),
     confirmPassword: formData.get('confirmPassword'),
   });
@@ -157,6 +158,7 @@ export async function signUpAction(
 
   const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000';
   const authEmail = toAuthEmail(parsed.data.identifier);
+  const normalizedPhone = parsed.data.phone ? normalizeIdentifier(parsed.data.phone) : null;
 
   const { data, error } = await supabase.auth.signUp({
     email: authEmail,
@@ -166,7 +168,7 @@ export async function signUpAction(
       data: {
         full_name: parsed.data.fullName,
         family_name: parsed.data.familyName,
-        phone: parsed.data.identifier.includes('@') ? null : parsed.data.identifier,
+        phone: normalizedPhone,
       },
     },
   });

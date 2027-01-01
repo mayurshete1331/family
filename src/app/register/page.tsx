@@ -99,17 +99,37 @@ export default function RegisterPage() {
                 htmlFor="identifier"
                 className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
               >
-                Phone Number or Email
+                Email Address
               </label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   id="identifier"
                   name="identifier"
-                  type="text"
+                  type="email"
                   required
-                  autoComplete="username"
-                  placeholder="Enter phone or email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="phone"
+                className="block text-xs font-semibold text-zinc-700 dark:text-zinc-300 mb-1.5"
+              >
+                Phone Number (Optional)
+              </label>
+              <div className="relative">
+                <Phone className="w-4 h-4 text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="10-digit mobile number"
                   className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
