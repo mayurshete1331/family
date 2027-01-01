@@ -61,12 +61,17 @@ export function calculateGoalMonthlyRequired(goal: FutureGoal, referenceDateStr:
   return Math.ceil(remaining / months);
 }
 
+function getTodayDateString(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+}
+
 export function calculateFinancialSummary(
   members: FamilyMember[],
   majorExpenses: MajorExpense[],
   dailyExpenses: DailyExpense[],
   bufferPercent: number = 10,
-  referenceDateStr: string = '2026-11-25',
+  referenceDateStr: string = getTodayDateString(),
   futureGoals: FutureGoal[] = []
 ): FinancialSummary {
   const totalIncome = members.reduce((acc, m) => acc + (m.monthlyIncome || 0), 0);
@@ -221,9 +226,9 @@ export function calculateSettlements(splits: MemberContributionResult[]): Settle
 export function calculateCalendarDays(
   dailyExpenses: DailyExpense[],
   dailySafeLimit: number,
-  year: number = 2026,
-  monthIndex: number = 10,
-  currentDay: number = 25
+  year: number = new Date().getFullYear(),
+  monthIndex: number = new Date().getMonth(),
+  currentDay: number = new Date().getDate()
 ): DaySpendingStatus[] {
   const totalDays = new Date(year, monthIndex + 1, 0).getDate();
   const results: DaySpendingStatus[] = [];

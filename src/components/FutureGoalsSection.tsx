@@ -28,7 +28,11 @@ export const FutureGoalsSection: React.FC<FutureGoalsSectionProps> = ({
   const [title, setTitle] = useState('');
   const [targetAmount, setTargetAmount] = useState('');
   const [savedAmount, setSavedAmount] = useState('0');
-  const [targetDate, setTargetDate] = useState('2027-05');
+  const [targetDate, setTargetDate] = useState(() => {
+    const d = new Date();
+    d.setMonth(d.getMonth() + 6);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
   const [lockInBudget, setLockInBudget] = useState(true);
 
   const [topUpGoalId, setTopUpGoalId] = useState<string | null>(null);

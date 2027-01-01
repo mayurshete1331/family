@@ -87,7 +87,7 @@ export default function RegisterPage() {
                     name="familyName"
                     type="text"
                     required
-                    placeholder="Sharma Family"
+                    placeholder="Enter family name"
                     className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-zinc-200 dark:border-zinc-700 bg-zinc-50/50 dark:bg-zinc-800 text-zinc-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
                   />
                 </div>
