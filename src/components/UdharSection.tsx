@@ -22,7 +22,11 @@ export const UdharSection: React.FC<UdharSectionProps> = ({
   const [showAddForm, setShowAddForm] = useState(false);
   const [partyName, setPartyName] = useState('');
   const [amountGiven, setAmountGiven] = useState('');
-  const [expectedDate, setExpectedDate] = useState('2026-12-05');
+  const [expectedDate, setExpectedDate] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 10);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  });
   const [notes, setNotes] = useState('');
 
   const [recoveringId, setRecoveringId] = useState<string | null>(null);

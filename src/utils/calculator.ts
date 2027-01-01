@@ -274,8 +274,14 @@ export function generateWhatsAppShareUrl(summary: FinancialSummary, familyName: 
       ? '🟡 Approaching Limit'
       : '🔴 Over Daily Limit';
 
+  const todayLabel = new Date().toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
+  const [monthLabel, yearLabel] = todayLabel.split(' ');
+
   const message = `🏡 *${familyName} - Daily Finance Update*
-📅 *Date:* Nov ${summary.currentDay}, 2026
+📅 *Date:* ${monthLabel} ${summary.currentDay}, ${yearLabel}
 
 💰 *Today's Spent:* ₹${summary.spentToday.toLocaleString('en-IN')}
 🛡️ *Safe Daily Limit:* ₹${summary.dailySafeLimit.toLocaleString('en-IN')}

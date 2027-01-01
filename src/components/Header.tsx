@@ -100,7 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               </div>
               <p className="text-xs text-zinc-500 dark:text-zinc-400">
-                November 2026 • Day {summary.currentDay} of {summary.daysInMonth} ({summary.daysRemaining} days left)
+                {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} • Day {summary.currentDay} of {summary.daysInMonth} ({summary.daysRemaining} days left)
               </p>
             </div>
           </div>

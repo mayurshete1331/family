@@ -98,9 +98,13 @@ export const VisualCharts: React.FC<VisualChartsProps> = ({
   let runningCumulative = 0;
   const idealDailyRate = summary.dailySafeLimit;
 
+  const now = new Date();
+  const chartYear = now.getFullYear();
+  const chartMonthStr = String(now.getMonth() + 1).padStart(2, '0');
+
   for (let day = 1; day <= summary.daysInMonth; day++) {
     const dayStr = day < 10 ? `0${day}` : `${day}`;
-    const dateStr = `2026-11-${dayStr}`;
+    const dateStr = `${chartYear}-${chartMonthStr}-${dayStr}`;
     const dayItems = dailyExpenses.filter((d) => d.date === dateStr);
     const daySpend = dayItems.reduce((acc, d) => acc + d.amount, 0);
 

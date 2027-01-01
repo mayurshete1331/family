@@ -62,7 +62,11 @@ export const DashboardClient: React.FC<DashboardClientProps> = ({
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [, startTransition] = useTransition();
 
-  const currentDateStr = '2026-11-25';
+  const now = new Date();
+  const currentYear = now.getFullYear();
+  const currentMonthIndex = now.getMonth();
+  const currentDayOfMonth = now.getDate();
+  const currentDateStr = `${currentYear}-${String(currentMonthIndex + 1).padStart(2, '0')}-${String(currentDayOfMonth).padStart(2, '0')}`;
 
   useEffect(() => {
     setIsClient(true);
@@ -131,7 +135,13 @@ export const DashboardClient: React.FC<DashboardClientProps> = ({
     futureGoals
   );
   const splits = calculateFairShareSplits(members, majorExpenses, dailyExpenses);
-  const calendarDays = calculateCalendarDays(dailyExpenses, summary.dailySafeLimit, 2026, 10, 25);
+  const calendarDays = calculateCalendarDays(
+    dailyExpenses,
+    summary.dailySafeLimit,
+    currentYear,
+    currentMonthIndex,
+    currentDayOfMonth
+  );
 
   const handleAddDailyExpense = (newExp: {
     title: string;

@@ -121,7 +121,12 @@ export const CalendarHeatmap: React.FC<CalendarHeatmapProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-zinc-900 dark:text-white">
-                    Expenses for Nov {selectedDayObj.dayNumber}, 2026
+                    Expenses for{' '}
+                    {new Date(`${selectedDayObj.date}T00:00:00`).toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric',
+                    })}
                   </h3>
                   <p className="text-xs text-zinc-500">
                     Total Day Spend: ₹{selectedDayObj.spent.toLocaleString('en-IN')} vs Safe Limit ₹{dailySafeLimit.toLocaleString('en-IN')}
