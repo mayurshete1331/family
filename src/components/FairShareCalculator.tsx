@@ -114,7 +114,7 @@ export const FairShareCalculator: React.FC<FairShareCalculatorProps> = ({
                 <input
                   type="text"
                   required
-                  placeholder="e.g. Mayur"
+                  placeholder="Enter member name"
                   value={newName}
                   onChange={(e) => setNewName(e.target.value)}
                   className="w-full px-3 py-1.5 text-xs rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white"

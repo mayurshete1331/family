@@ -17,14 +17,7 @@ interface DemoAccount {
   familyName: string;
 }
 
-const DEFAULT_DEMO_ACCOUNTS: DemoAccount[] = [
-  {
-    identifier: '8999468734',
-    password: '123456',
-    fullName: 'Mayur',
-    familyName: 'My Family',
-  },
-];
+const DEFAULT_DEMO_ACCOUNTS: DemoAccount[] = [];
 
 function normalizeIdentifier(identifier: string): string {
   const cleaned = identifier.trim();
